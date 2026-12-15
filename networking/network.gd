@@ -46,9 +46,20 @@ func host_server(map: PackedScene, username: String, port: int) -> Error:
 	
 	server_node = get_tree().current_scene.get_node("Server")
 	server_node.get_tree().set_multiplayer(server_api, server_node.get_path())
+	_connect_to_server_signal(
+		server_node._on_peer_connected,
+		server_node._on_peer_disconnected
+	)
 	
 	client_node = get_tree().current_scene.get_node("Client")
 	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
+	_connect_to_client_signal(
+		client_node._on_peer_connected,
+		client_node._on_peer_disconnected,
+		client_node._on_connected_to_server,
+		client_node._on_connection_failed,
+		client_node._on_server_disconnected
+	)
 	client_node.local_username = username
 	
 	# set up map
@@ -84,6 +95,13 @@ func join_server(map: PackedScene, username: String, address: String, port: int)
 	
 	client_node = get_tree().current_scene.get_node("Client")
 	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
+	_connect_to_client_signal(
+		client_node._on_peer_connected,
+		client_node._on_peer_disconnected,
+		client_node._on_connected_to_server,
+		client_node._on_connection_failed,
+		client_node._on_server_disconnected
+	)
 	client_node.local_username = username
 	
 	# set up map
@@ -110,12 +128,12 @@ func leave_server(reason: String = "") -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().current_scene.get_node("DisconnectReasonLabel").text = reason
 
-func connect_to_server_signal(on_peer_connected: Callable, on_peer_disconnected: Callable):
+func _connect_to_server_signal(on_peer_connected: Callable, on_peer_disconnected: Callable):
 	
 	server_api.peer_connected.connect(on_peer_connected)
 	server_api.peer_disconnected.connect(on_peer_disconnected)
 
-func connect_to_client_signal(on_peer_connected: Callable, on_peer_disconnected: Callable,
+func _connect_to_client_signal(on_peer_connected: Callable, on_peer_disconnected: Callable,
 	on_connected_to_server: Callable, on_connection_failed: Callable, on_server_disconnected: Callable):
 	
 	client_api.peer_connected.connect(on_peer_connected)

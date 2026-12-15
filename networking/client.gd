@@ -4,15 +4,6 @@ class_name Client
 var local_username: String
 var _connected := false
 
-func _enter_tree() -> void:
-	Network.connect_to_client_signal(
-		_on_peer_connected,
-		_on_peer_disconnected,
-		_on_connected_to_server,
-		_on_connection_failed,
-		_on_server_disconnected
-	)
-
 func _process(_delta: float) -> void:
 	
 	if not _connected:
