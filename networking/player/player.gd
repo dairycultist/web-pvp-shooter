@@ -36,8 +36,8 @@ func _enter_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	var head_bone_idx: int = $Model/Armature/Skeleton3D.find_bone("Head")
-	$Model/Armature/Skeleton3D.set_bone_pose_rotation(head_bone_idx, $Camera.quaternion)
+	var head_bone_idx: int = $Model/root/Skeleton3D.find_bone("head")
+	$Model/root/Skeleton3D.set_bone_pose_rotation(head_bone_idx, Quaternion.from_euler(Vector3(0.0, 0.0, $Camera.rotation.x)))
 	
 	if not is_local:
 		return

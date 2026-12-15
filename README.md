@@ -17,6 +17,8 @@ remember the send message RPC can lookup the sender's ID rather than have the us
 
 generic architecture to reference https://x.com/ArkaSerezh/status/2107486316518912415?s=20
 
+temp player model https://sketchfab.com/3d-models/psx-style-male-character-rigged-for-ue5-4b1f3b3fc7d74f1abdd7c9427e2aa0a9
+
 my multiplayer thing could lowk surpass roblox...
 
 ## Setting up a server
