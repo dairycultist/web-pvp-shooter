@@ -1,7 +1,7 @@
 extends Button
 
 func _ready() -> void:
-	button_down.connect(_on_button_down)
+	pressed.connect(_on_pressed)
 
-func _on_button_down():
+func _on_pressed():
 	get_parent().get_parent().get_parent().get_parent().visible = false

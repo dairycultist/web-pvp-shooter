@@ -1,8 +1,33 @@
 [gd_scene format=3 uid="uid://ch0huohdaycmc"]
 
 [ext_resource type="Script" uid="uid://cmc1usphiserr" path="res://networking/connect_button.gd" id="1_4ignj"]
+[ext_resource type="Script" uid="uid://c4qx5wgmmd6fb" path="res://quit_game_button.gd" id="1_sjjs1"]
 [ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="1_wosw1"]
 [ext_resource type="Script" uid="uid://5bt7h4ysmao1" path="res://popup_closer_button.gd" id="3_fmwqq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sjjs1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjjs1"]
+bg_color = Color(0, 0, 0, 0.21568628)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 8.0
+expand_margin_top = 1.0
+expand_margin_right = 8.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtliv"]
+bg_color = Color(0, 0, 0, 0.078431375)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 8.0
+expand_margin_top = 1.0
+expand_margin_right = 8.0
+expand_margin_bottom = 3.0
 
 [node name="Title" type="Control" unique_id=1370441645]
 layout_mode = 3
@@ -53,6 +78,7 @@ max_length = 16
 
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/Join/Vertical" unique_id=1562453722 node_paths=PackedStringArray("ip_input", "port_input", "username_input", "failure_label")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Connect"
 script = ExtResource("1_4ignj")
 client_type = 1
@@ -89,6 +115,7 @@ max_length = 16
 
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/Host/Vertical" unique_id=1205042099 node_paths=PackedStringArray("port_input", "username_input", "failure_label")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Start server
 "
 script = ExtResource("1_4ignj")
@@ -100,6 +127,20 @@ failure_label = NodePath("../FailureLabel")
 [node name="FailureLabel" type="Label" parent="CenterContainer/HBoxContainer/Host/Vertical" unique_id=1175182935]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
+
+[node name="QuitGame" type="Button" parent="." unique_id=1312659631]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 481.0
+offset_right = 403.0
+offset_bottom = 504.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Quit"
+alignment = 0
+script = ExtResource("1_sjjs1")
 
 [node name="DisconnectedPopup" type="ColorRect" parent="." unique_id=153375536]
 visible = false

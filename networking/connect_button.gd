@@ -13,7 +13,7 @@ enum ClientType {
 @export var failure_label: Label
 
 func _ready() -> void:
-	button_down.connect(_on_button_down)
+	pressed.connect(_on_pressed)
 	
 	# ensure you can't enter invalid characters in the username field
 	username_input.text_changed.connect(func (new_text):
@@ -22,7 +22,7 @@ func _ready() -> void:
 		username_input.set_caret_column(column)
 	)
 
-func _on_button_down():
+func _on_pressed():
 	
 	disabled = true
 	text = "Attempting to connect..."
