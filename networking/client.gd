@@ -1,24 +1,17 @@
 extends Node
 class_name Client
 
-var username: String
+var local_username: String
 var _connected := false
 
 func _enter_tree() -> void:
-	
-	var api := SceneMultiplayer.new()
-	api.multiplayer_peer = Network.client
-	
-	api.peer_connected.connect(_on_peer_connected)
-	api.peer_disconnected.connect(_on_peer_disconnected)
-	api.connected_to_server.connect(_on_connected_to_server)
-	api.connection_failed.connect(_on_connection_failed)
-	api.server_disconnected.connect(_on_server_disconnected)
-	
-	# use the new multiplayer API for this node and its descendants
-	# this has to happen before its descendants have a chance to run
-	# their _ready functions
-	get_tree().set_multiplayer(api, get_path())
+	Network.connect_to_client_signal(
+		_on_peer_connected,
+		_on_peer_disconnected,
+		_on_connected_to_server,
+		_on_connection_failed,
+		_on_server_disconnected
+	)
 
 func _process(_delta: float) -> void:
 	
@@ -38,7 +31,7 @@ func _process(_delta: float) -> void:
 func _on_peer_connected(id: int):
 	
 	# send our username to the newly connected user
-	$Chat.register_id_to_username.rpc_id(id, multiplayer.get_unique_id(), username)
+	$Chat.register_id_to_username.rpc_id(id, multiplayer.get_unique_id(), local_username)
 
 func _on_peer_disconnected(id: int):
 	$Chat.deregister_id(id)

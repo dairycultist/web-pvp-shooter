@@ -38,7 +38,7 @@ func _on_button_down():
 		
 		var result := await Network.host_server(load("res://maps/game.tscn"), username, port)\
 						if client_type == ClientType.HOST\
-						else await Network.join_server(load("res://scenes/game.tscn"), username, ip, port)
+						else await Network.join_server(load("res://maps/game.tscn"), username, ip, port)
 		
 		match result:
 			Error.ERR_CANT_CREATE:
