@@ -78,7 +78,10 @@ func leave_server(reason: String = "") -> void:
 	_server.close()
 	
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().current_scene.get_node("DisconnectReasonLabel").text = reason
+	
+	if reason != "":
+		get_tree().current_scene.get_node("DisconnectedPopup").visible = true
+		get_tree().current_scene.get_node("DisconnectedPopup/Center/Host/Vertical/Reason").text = reason
 
 func _set_up_server(map: PackedScene):
 	

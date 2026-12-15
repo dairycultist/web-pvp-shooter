@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmc1usphiserr" path="res://networking/connect_button.gd" id="1_4ignj"]
 [ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="1_wosw1"]
+[ext_resource type="Script" uid="uid://5bt7h4ysmao1" path="res://popup_closer_button.gd" id="3_fmwqq"]
 
 [node name="Title" type="Control" unique_id=1370441645]
 layout_mode = 3
@@ -10,12 +11,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="DisconnectReasonLabel" type="Label" parent="." unique_id=1154320431]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1698867152]
 layout_mode = 1
@@ -97,6 +92,7 @@ layout_mode = 2
 text = "Start server
 "
 script = ExtResource("1_4ignj")
+client_type = null
 port_input = NodePath("../Port")
 username_input = NodePath("../Username")
 failure_label = NodePath("../FailureLabel")
@@ -104,3 +100,39 @@ failure_label = NodePath("../FailureLabel")
 [node name="FailureLabel" type="Label" parent="CenterContainer/HBoxContainer/Host/Vertical" unique_id=1175182935]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
+
+[node name="DisconnectedPopup" type="ColorRect" parent="." unique_id=153375536]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="Center" type="CenterContainer" parent="DisconnectedPopup" unique_id=1897995018]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 312.0
+offset_right = 628.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Host" type="PanelContainer" parent="DisconnectedPopup/Center" unique_id=1268691949]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_wosw1")
+
+[node name="Vertical" type="VBoxContainer" parent="DisconnectedPopup/Center/Host" unique_id=2014711841]
+layout_mode = 2
+
+[node name="Reason" type="Label" parent="DisconnectedPopup/Center/Host/Vertical" unique_id=1154320431]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Disconnected"
+
+[node name="Button" type="Button" parent="DisconnectedPopup/Center/Host/Vertical" unique_id=2053513722]
+layout_mode = 2
+text = "OK"
+script = ExtResource("3_fmwqq")
