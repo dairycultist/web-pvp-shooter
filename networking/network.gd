@@ -26,7 +26,7 @@ func host_server(scene: PackedScene, username: String, port: int) -> Error:
 		return result
 	
 	# load the scene
-	get_tree().change_scene_to_file("res://scenes/empty_networked_scene.tscn")
+	get_tree().change_scene_to_file("res://networking/empty_networked_scene.tscn")
 	await get_tree().scene_changed
 	
 	var server_scene := scene.instantiate()
@@ -49,7 +49,7 @@ func join_server(scene: PackedScene, username: String, address: String, port: in
 		return result
 	
 	# load the scene
-	get_tree().change_scene_to_file("res://scenes/empty_networked_scene.tscn")
+	get_tree().change_scene_to_file("res://networking/empty_networked_scene.tscn")
 	await get_tree().scene_changed
 	
 	var client_scene := scene.instantiate()

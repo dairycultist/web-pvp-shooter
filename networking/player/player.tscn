@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d18s3cdq05uem"]
 
-[ext_resource type="PackedScene" uid="uid://csoi24ycqginb" path="res://player/player_model.glb" id="1_oul6g"]
-[ext_resource type="Script" uid="uid://d17iudcyf5k2" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://csoi24ycqginb" path="res://networking/player/player_model.glb" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://d17iudcyf5k2" path="res://networking/player/player.gd" id="1_rkbax"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rkbax"]
 properties/0/path = NodePath(".:position")

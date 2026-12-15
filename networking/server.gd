@@ -22,7 +22,7 @@ func _enter_tree() -> void:
 func _on_peer_connected(id: int):
 	
 	# spawn the player
-	var player: Node3D = load("res://player/player.tscn").instantiate()
+	var player: Node3D = load("res://networking/player/player.tscn").instantiate()
 	
 	player.name = "Player" + str(id)
 	

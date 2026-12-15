@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3okhaqulsspm"
-path.s3tc="res://.godot/imported/prototype_grid_light_large.png-e550f95cf3e1909ceec2f4df265585e4.s3tc.ctex"
-path.etc2="res://.godot/imported/prototype_grid_light_large.png-e550f95cf3e1909ceec2f4df265585e4.etc2.ctex"
+uid="uid://xcyeyseuug3u"
+path.s3tc="res://.godot/imported/concrete.png-30e1e57d7c003199899c821425bd568b.s3tc.ctex"
+path.etc2="res://.godot/imported/concrete.png-30e1e57d7c003199899c821425bd568b.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://prototype_grid_light_large.png"
-dest_files=["res://.godot/imported/prototype_grid_light_large.png-e550f95cf3e1909ceec2f4df265585e4.s3tc.ctex", "res://.godot/imported/prototype_grid_light_large.png-e550f95cf3e1909ceec2f4df265585e4.etc2.ctex"]
+source_file="res://maps/concrete.png"
+dest_files=["res://.godot/imported/concrete.png-30e1e57d7c003199899c821425bd568b.s3tc.ctex", "res://.godot/imported/concrete.png-30e1e57d7c003199899c821425bd568b.etc2.ctex"]
 
 [params]
 

@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn517m61shd62"
-path.s3tc="res://.godot/imported/sky_panorama.png-ca5e1dfba59649be3397e9f8b13a5cec.s3tc.ctex"
-path.etc2="res://.godot/imported/sky_panorama.png-ca5e1dfba59649be3397e9f8b13a5cec.etc2.ctex"
+uid="uid://dmqtpmtafpq7v"
+path.s3tc="res://.godot/imported/prototype_grid_dark_large.png-98d787ec3f6227ee264c3e4a15f15df9.s3tc.ctex"
+path.etc2="res://.godot/imported/prototype_grid_dark_large.png-98d787ec3f6227ee264c3e4a15f15df9.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://sky_panorama.png"
-dest_files=["res://.godot/imported/sky_panorama.png-ca5e1dfba59649be3397e9f8b13a5cec.s3tc.ctex", "res://.godot/imported/sky_panorama.png-ca5e1dfba59649be3397e9f8b13a5cec.etc2.ctex"]
+source_file="res://maps/prototype_grid_dark_large.png"
+dest_files=["res://.godot/imported/prototype_grid_dark_large.png-98d787ec3f6227ee264c3e4a15f15df9.s3tc.ctex", "res://.godot/imported/prototype_grid_dark_large.png-98d787ec3f6227ee264c3e4a15f15df9.etc2.ctex"]
 
 [params]
 
