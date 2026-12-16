@@ -82,7 +82,7 @@ shadow_enabled = true
 [node name="WIP" parent="ClientOnly" unique_id=1837873333 instance=ExtResource("2_uwjdf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
 
-[node name="Plane_001" parent="ClientOnly/WIP" index="1" unique_id=2061552330]
+[node name="Plane_001" parent="ClientOnly/WIP" index="1" unique_id=126663307]
 surface_material_override/0 = SubResource("ShaderMaterial_ohxrc")
 
 [node name="ServerOnly" type="Node" parent="." unique_id=129414641]
