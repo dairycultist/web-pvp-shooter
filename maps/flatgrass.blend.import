@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6fuo53lkcx5e"
-path="res://.godot/imported/WIP.blend-2434bf9aee3c183ee89609b1201d4ffe.scn"
+path="res://.godot/imported/flatgrass.blend-ed874aab7b47c428f903c97571c5b139.scn"
 
 [deps]
 
-source_file="res://maps/WIP.blend"
-dest_files=["res://.godot/imported/WIP.blend-2434bf9aee3c183ee89609b1201d4ffe.scn"]
+source_file="res://maps/flatgrass.blend"
+dest_files=["res://.godot/imported/flatgrass.blend-ed874aab7b47c428f903c97571c5b139.scn"]
 
 [params]
 
