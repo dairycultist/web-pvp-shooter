@@ -36,6 +36,14 @@ func _enter_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	# animation
+	if not $AnimationGroundingRay.is_colliding():
+		$Model/AnimationPlayer.play("Jump", 0.15)
+	elif Vector3(velocity.x, 0.0, velocity.z).length() > 0.1:
+		$Model/AnimationPlayer.play("Run", 0.3)
+	else:
+		$Model/AnimationPlayer.play("Idle", 0.3)
+	
 	if not is_local:
 		return
 	
@@ -50,25 +58,14 @@ func _physics_process(delta: float) -> void:
 
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	
-	var direction: Vector3
-	
 	if input_dir or is_on_floor():
-		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	else:
-		direction = Vector3(velocity.x, 0.0, velocity.z).normalized()
-
-	velocity.x = lerp(velocity.x, direction.x * SPEED, ACCELERATION * delta)
-	velocity.z = lerp(velocity.z, direction.z * SPEED, ACCELERATION * delta)
+		
+		var move := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized() * SPEED
+		
+		velocity.x = lerp(velocity.x, move.x, ACCELERATION * delta)
+		velocity.z = lerp(velocity.z, move.z, ACCELERATION * delta)
 
 	move_and_slide()
-	
-	# animation
-	if not is_on_floor():
-		$Model/AnimationPlayer.play("Jump", 0.15)
-	elif input_dir:
-		$Model/AnimationPlayer.play("Run", 0.3)
-	else:
-		$Model/AnimationPlayer.play("Idle", 0.3)
 
 func _input(event: InputEvent) -> void:
 	
