@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const ACCELERATION = 10.0
-const JUMP_VELOCITY = 4.5
+const SPEED = 8.0
+const ACCELERATION = 15.0
+const JUMP_VELOCITY = 6.0
 const MOUSE_SENSITIVITY = 0.003
 
 var is_local: bool
@@ -50,7 +50,12 @@ func _physics_process(delta: float) -> void:
 
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction: Vector3
+	
+	if input_dir or is_on_floor():
+		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	else:
+		direction = Vector3(velocity.x, 0.0, velocity.z).normalized()
 
 	velocity.x = lerp(velocity.x, direction.x * SPEED, ACCELERATION * delta)
 	velocity.z = lerp(velocity.z, direction.z * SPEED, ACCELERATION * delta)
