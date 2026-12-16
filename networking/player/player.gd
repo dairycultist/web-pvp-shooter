@@ -5,6 +5,9 @@ const ACCELERATION = 15.0
 const JUMP_VELOCITY = 6.0
 const MOUSE_SENSITIVITY = 0.003
 
+## this is just exposed so it can be synchronized across the network for animation
+@export var input_dir: Vector2
+
 var is_local: bool
 
 func _enter_tree() -> void:
@@ -37,19 +40,13 @@ func _enter_tree() -> void:
 func _physics_process(delta: float) -> void:
 	
 	# animation
-	if not $AnimationGroundingRay.is_colliding():
-		$Model/AnimationPlayer.play("Jump", 0.15)
-	elif Vector3(velocity.x, 0.0, velocity.z).length() > 0.1:
-		$Model/AnimationPlayer.play("Run", 0.3)
-	else:
-		$Model/AnimationPlayer.play("Idle", 0.3)
+	$Model/AnimationTree.set("parameters/JumpFac/blend_amount", lerp($Model/AnimationTree.get("parameters/JumpFac/blend_amount"), 0.0 if $AnimationGroundingRay.is_colliding() else 1.0, 16.0 * delta))
+	$Model/AnimationTree.set("parameters/Run2D/blend_position", lerp($Model/AnimationTree.get("parameters/Run2D/blend_position"), input_dir, 10.0 * delta))
 	
 	if not is_local:
 		return
 	
 	velocity += get_gravity() * delta
-
-	var input_dir := Vector2.ZERO
 
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 
@@ -57,6 +54,9 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	
+	else:
+		input_dir = Vector2.ZERO
 	
 	if input_dir or is_on_floor():
 		
